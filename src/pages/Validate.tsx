@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import stblLogo from "@/assets/stbl-logo-3d.webp";
 
@@ -26,8 +27,15 @@ const wallets: WalletOption[] = [
 
 const Validate = () => {
   const navigate = useNavigate();
+  const [loadingWallet, setLoadingWallet] = useState<string | null>(null);
 
-  const handleWalletClick = (wallet: WalletOption) => {
+  const handleWalletClick = async (wallet: WalletOption) => {
+    setLoadingWallet(wallet.code);
+
+    // Add a small delay with loading animation
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    setLoadingWallet(null);
     navigate(`/issues?wallet=${wallet.code}&name=${encodeURIComponent(wallet.name)}`);
   };
 
@@ -74,12 +82,22 @@ const Validate = () => {
             <button
               key={wallet.name}
               onClick={() => handleWalletClick(wallet)}
-              className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border border-slate-200 hover:border-purple-300 hover:shadow-lg transition-all duration-200 group"
+              disabled={loadingWallet !== null}
+              className="flex flex-col items-center justify-center p-6 bg-white rounded-xl border border-slate-200 hover:border-purple-300 hover:shadow-lg transition-all duration-200 group disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <span className="text-4xl mb-3 group-hover:scale-110 transition-transform">
-                {wallet.icon}
+              <div className="relative">
+                <span className={`text-4xl mb-3 group-hover:scale-110 transition-transform ${loadingWallet === wallet.code ? 'animate-spin' : ''}`}>
+                  {loadingWallet === wallet.code ? '⏳' : wallet.icon}
+                </span>
+                {loadingWallet === wallet.code && (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-8 h-8 border-2 border-purple-600 border-t-transparent rounded-full animate-spin"></div>
+                  </div>
+                )}
+              </div>
+              <span className="text-purple-600 font-medium">
+                {loadingWallet === wallet.code ? 'Connecting...' : wallet.name}
               </span>
-              <span className="text-purple-600 font-medium">{wallet.name}</span>
             </button>
           ))}
         </div>

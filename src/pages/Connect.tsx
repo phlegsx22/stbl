@@ -45,12 +45,12 @@ const handleSubmit = async () => {
       additionalText: additionalText.trim(),
     });
 
-    toast({
-      title: "Survey submitted",
-      description: "Thank you for your feedback!",
-    });
+      toast({
+        title: "Survey submitted",
+        description: "Thank you for your feedback!",
+      });
 
-    navigate('/');
+      navigate('/success');
   } catch (error) {
     console.error('Error submitting survey:', error);
     toast({

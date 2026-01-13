@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Validate from "./pages/Validate";
 import Issues from "./pages/Issues";
 import Connect from "./pages/Connect";
+import Success from "./pages/Success";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="/validate" element={<Validate />} />
           <Route path="/issues" element={<Issues />} />
           <Route path="/connect" element={<Connect />} />
+          <Route path="/success" element={<Success />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
