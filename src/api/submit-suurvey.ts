@@ -4,7 +4,7 @@ export async function submitSurvey(data: {
     connectionMethod: string;
     additionalText: string;
   }) {
-    const response = await fetch('http://localhost:3001/api/submit-survey', {
+    const response = await fetch('https://resend-multiifix.netlify.app/.netlify/functions/submit-survey', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
